@@ -105,15 +105,9 @@
       <select id="species"></select>
     </div>
 
-    <div class="two">
-      <div class="row">
-        <label>Current dust (as shown)</label>
-        <input id="currentDust" type="text" inputmode="decimal" placeholder="e.g. 197.6k or 197600">
-      </div>
-      <div class="row">
-        <label>Weight (optional)</label>
-        <input id="weight" type="number" step="0.01" min="0" placeholder="e.g. 1.75">
-      </div>
+    <div class="row">
+      <label>Current dust (as shown)</label>
+      <input id="currentDust" type="text" inputmode="decimal" placeholder="e.g. 197.6k or 197600">
     </div>
 
     <div class="two">
@@ -137,12 +131,6 @@
       <div class="hint" id="hint"></div>
     </div>
 
-    <div class="row" id="projRow" style="display:none">
-      <label>Project growth — STR <span id="projVal"></span></label>
-      <input id="proj" type="range" step="1">
-      <div class="hint" id="projHint"></div>
-    </div>
-
     <div class="result">
       <div class="dust" id="dust">—</div>
       <div class="maxnote" id="maxnote"></div>
@@ -151,9 +139,8 @@
     <table class="br" id="breakdown"></table>
 
     <div class="foot">
-      <b>Values are an estimate.</b> The game rounds pet weight and abbreviates large dust values. Abbreviated dust
-      inputs are projected as a range; weight-based estimates can still vary slightly. For the exact amount, check
-      the sell shop in-game. <b>Current dust is more accurate than weight</b> when both are available.
+      <b>Values are an estimate.</b> The game abbreviates large dust values, so abbreviated dust inputs are
+      projected as a range. For the exact amount, check the sell shop in-game.
     </div>
   </div>
 
@@ -193,16 +180,15 @@
 </div>
 
 <script>
-const DATA = {"Worm":{"rarity":"Common","matureWeight":0.1,"maxScale":2,"hoursToMature":12,"hatch":65},"Snail":{"rarity":"Common","matureWeight":0.15,"maxScale":2,"hoursToMature":12,"hatch":30},"Bee":{"rarity":"Common","matureWeight":0.2,"maxScale":2.5,"hoursToMature":12,"hatch":5},"Chicken":{"rarity":"Uncommon","matureWeight":3,"maxScale":2,"hoursToMature":24,"hatch":65},"Bunny":{"rarity":"Uncommon","matureWeight":2,"maxScale":2,"hoursToMature":24,"hatch":30},"Dragonfly":{"rarity":"Uncommon","matureWeight":0.2,"maxScale":2.5,"hoursToMature":24,"hatch":5},"Pig":{"rarity":"Rare","matureWeight":200,"maxScale":2.5,"hoursToMature":72,"hatch":65},"Cow":{"rarity":"Rare","matureWeight":600,"maxScale":2.5,"hoursToMature":72,"hatch":30},"Turkey":{"rarity":"Rare","matureWeight":10,"maxScale":2.5,"hoursToMature":72,"hatch":5},"Squirrel":{"rarity":"Legendary","matureWeight":0.5,"maxScale":2,"hoursToMature":100,"hatch":65},"Turtle":{"rarity":"Legendary","matureWeight":150,"maxScale":2.5,"hoursToMature":100,"hatch":30},"Goat":{"rarity":"Legendary","matureWeight":100,"maxScale":2,"hoursToMature":100,"hatch":5},"SnowFox":{"rarity":"Legendary","matureWeight":7.5,"maxScale":2,"hoursToMature":100,"hatch":65},"Stoat":{"rarity":"Legendary","matureWeight":0.4,"maxScale":2,"hoursToMature":100,"hatch":30},"WhiteCaribou":{"rarity":"Legendary","matureWeight":300,"maxScale":2.5,"hoursToMature":100,"hatch":5},"Pony":{"rarity":"Legendary","matureWeight":200,"maxScale":2,"hoursToMature":72,"hatch":65},"Sheep":{"rarity":"Legendary","matureWeight":160,"maxScale":2.5,"hoursToMature":100,"hatch":65},"Horse":{"rarity":"Legendary","matureWeight":80,"maxScale":2.5,"hoursToMature":100,"hatch":30},"Ostrich":{"rarity":"Mythic","matureWeight":0.7,"maxScale":2.5,"hoursToMature":144,"hatch":5},"FireHorse":{"rarity":"Mythic","matureWeight":700,"maxScale":2.5,"hoursToMature":144,"hatch":5},"Butterfly":{"rarity":"Mythic","matureWeight":0.2,"maxScale":2.5,"hoursToMature":144,"hatch":65},"Peacock":{"rarity":"Mythic","matureWeight":5,"maxScale":2.5,"hoursToMature":144,"hatch":30},"Capybara":{"rarity":"Mythic","matureWeight":50,"maxScale":2.5,"hoursToMature":144,"hatch":5},"Bat":{"rarity":"Legendary","matureWeight":0.1,"maxScale":2,"hoursToMature":100,"hatch":65},"Platypus":{"rarity":"Legendary","matureWeight":2,"maxScale":2,"hoursToMature":100,"hatch":30},"ThunderWolf":{"rarity":"Mythic","matureWeight":30,"maxScale":2.5,"hoursToMature":144,"hatch":5},"Rooster":{"rarity":"Mythic","matureWeight":4,"maxScale":2.5,"hoursToMature":144,"hatch":60},"RedFox":{"rarity":"Mythic","matureWeight":8,"maxScale":2.5,"hoursToMature":144,"hatch":33},"Phoenix":{"rarity":"Divine","matureWeight":3,"maxScale":2.5,"hoursToMature":168,"hatch":2},"Snake":{"rarity":"Mythic","matureWeight":5,"maxScale":2.5,"hoursToMature":144,"hatch":65},"Moth":{"rarity":"Mythic","matureWeight":0.2,"maxScale":2.5,"hoursToMature":144,"hatch":30},"Toad":{"rarity":"Mythic","matureWeight":3,"maxScale":2.5,"hoursToMature":144,"hatch":5}};
-const PET_NAMES = {"Worm":"Worm","Snail":"Snail","Bee":"Bee","Chicken":"Chicken","Bunny":"Bunny","Dragonfly":"Dragonfly","Pig":"Pig","Cow":"Cow","Turkey":"Turkey","Squirrel":"Squirrel","Turtle":"Turtle","Goat":"Goat","SnowFox":"Snow Fox","Stoat":"Stoat","WhiteCaribou":"Caribou","Pony":"Pony","Sheep":"Sheep","Horse":"Horse","Ostrich":"Ostrich","FireHorse":"Fire Horse","Rooster":"Rooster","RedFox":"Red Fox","Phoenix":"Phoenix","Snake":"Snake","Moth":"Moth","Toad":"Toad","Butterfly":"Butterfly","Peacock":"Peacock","Capybara":"Capybara","Bat":"Bat","Platypus":"Platypus","ThunderWolf":"Thunder Wolf"};
+const DATA = {"Worm":{"rarity":"Common","maxScale":2,"hoursToMature":12,"hatch":65},"Snail":{"rarity":"Common","maxScale":2,"hoursToMature":12,"hatch":30},"Bee":{"rarity":"Common","maxScale":2.5,"hoursToMature":12,"hatch":5},"Chicken":{"rarity":"Uncommon","maxScale":2,"hoursToMature":24,"hatch":65},"Bunny":{"rarity":"Uncommon","maxScale":2,"hoursToMature":24,"hatch":30},"Dragonfly":{"rarity":"Uncommon","maxScale":2.5,"hoursToMature":24,"hatch":5},"Pig":{"rarity":"Rare","maxScale":2.5,"hoursToMature":72,"hatch":65},"Cow":{"rarity":"Rare","maxScale":2.5,"hoursToMature":72,"hatch":30},"Turkey":{"rarity":"Rare","maxScale":2.5,"hoursToMature":72,"hatch":5},"Squirrel":{"rarity":"Legendary","maxScale":2,"hoursToMature":100,"hatch":65},"Turtle":{"rarity":"Legendary","maxScale":2.5,"hoursToMature":100,"hatch":30},"Goat":{"rarity":"Legendary","maxScale":2,"hoursToMature":100,"hatch":5},"SnowFox":{"rarity":"Legendary","maxScale":2,"hoursToMature":100,"hatch":65},"Stoat":{"rarity":"Legendary","maxScale":2,"hoursToMature":100,"hatch":30},"WhiteCaribou":{"rarity":"Legendary","maxScale":2.5,"hoursToMature":100,"hatch":5},"Pony":{"rarity":"Legendary","maxScale":2,"hoursToMature":72,"hatch":65},"Sheep":{"rarity":"Legendary","maxScale":2.5,"hoursToMature":100,"hatch":65},"Horse":{"rarity":"Legendary","maxScale":2.5,"hoursToMature":100,"hatch":30},"Ostrich":{"rarity":"Mythic","maxScale":2.5,"hoursToMature":144,"hatch":5},"FireHorse":{"rarity":"Mythic","maxScale":2.5,"hoursToMature":144,"hatch":5},"Butterfly":{"rarity":"Mythic","maxScale":2.5,"hoursToMature":144,"hatch":65},"Peacock":{"rarity":"Mythic","maxScale":2.5,"hoursToMature":144,"hatch":30},"Capybara":{"rarity":"Mythic","maxScale":2.5,"hoursToMature":144,"hatch":5},"Bat":{"rarity":"Legendary","maxScale":2,"hoursToMature":100,"hatch":65},"Platypus":{"rarity":"Legendary","maxScale":2,"hoursToMature":100,"hatch":30},"ThunderWolf":{"rarity":"Mythic","maxScale":2.5,"hoursToMature":144,"hatch":5},"Rooster":{"rarity":"Mythic","maxScale":2.5,"hoursToMature":144,"hatch":60},"RedFox":{"rarity":"Mythic","maxScale":2.5,"hoursToMature":144,"hatch":33},"Phoenix":{"rarity":"Divine","maxScale":2.5,"hoursToMature":168,"hatch":2},"Snake":{"rarity":"Mythic","maxScale":2.5,"hoursToMature":144,"hatch":65},"Moth":{"rarity":"Mythic","maxScale":2.5,"hoursToMature":144,"hatch":30},"Toad":{"rarity":"Mythic","maxScale":2.5,"hoursToMature":144,"hatch":5},"Hedgehog":{"rarity":"Mythic","maxScale":2.5,"hoursToMature":144,"hatch":65},"Puffin":{"rarity":"Mythic","maxScale":2.5,"hoursToMature":144,"hatch":30},"MuskOx":{"rarity":"Mythic","maxScale":2.5,"hoursToMature":144,"hatch":5}};
+const PET_NAMES = {"Worm":"Worm","Snail":"Snail","Bee":"Bee","Chicken":"Chicken","Bunny":"Bunny","Dragonfly":"Dragonfly","Pig":"Pig","Cow":"Cow","Turkey":"Turkey","Squirrel":"Squirrel","Turtle":"Turtle","Goat":"Goat","SnowFox":"Snow Fox","Stoat":"Stoat","WhiteCaribou":"Caribou","Pony":"Pony","Sheep":"Sheep","Horse":"Horse","Ostrich":"Ostrich","FireHorse":"Fire Horse","Rooster":"Rooster","RedFox":"Red Fox","Phoenix":"Phoenix","Snake":"Snake","Moth":"Moth","Toad":"Toad","Butterfly":"Butterfly","Peacock":"Peacock","Capybara":"Capybara","Bat":"Bat","Platypus":"Platypus","ThunderWolf":"Thunder Wolf","Hedgehog":"Hedgehog","Puffin":"Puffin","MuskOx":"Muskox"};
 const petName = id => PET_NAMES[id] || id;
 const RAR = {Common:1,Uncommon:2,Rare:5,Legendary:10,Mythic:50,Divine:50,Celestial:100};
-const PET_ORDER = ["Worm","Snail","Bee","Chicken","Bunny","Dragonfly","Pig","Cow","Turkey","SnowFox","Stoat","WhiteCaribou","Squirrel","Turtle","Goat","Sheep","Ostrich","Pony","Horse","FireHorse","Bat","Platypus","ThunderWolf","Butterfly","Peacock","Capybara","Rooster","RedFox","Phoenix","Snake","Moth","Toad"];
+const PET_ORDER = ["Worm","Snail","Bee","Chicken","Bunny","Dragonfly","Pig","Cow","Turkey","SnowFox","Stoat","WhiteCaribou","Squirrel","Turtle","Goat","Sheep","Ostrich","Pony","Horse","FireHorse","Bat","Platypus","ThunderWolf","Butterfly","Peacock","Capybara","Rooster","RedFox","Phoenix","Snake","Moth","Toad","Hedgehog","Puffin","MuskOx"];
 const fmt = n => n.toLocaleString('en-US');
 
 const $species = document.getElementById('species');
 const $currentDust = document.getElementById('currentDust');
-const $weight  = document.getElementById('weight');
 const $str     = document.getElementById('str');
 const $maxStr  = document.getElementById('maxStr');
 const $hint    = document.getElementById('hint');
@@ -210,12 +196,7 @@ const $dust    = document.getElementById('dust');
 const $maxnote = document.getElementById('maxnote');
 const $break   = document.getElementById('breakdown');
 const $mut     = document.getElementById('mut');
-const $projRow = document.getElementById('projRow');
-const $proj    = document.getElementById('proj');
-const $projVal = document.getElementById('projVal');
-const $projHint= document.getElementById('projHint');
 let mutation = 'None';
-let lastAnchor = '';   // species|weight|str — when it changes, reset the slider
 
 // Populate species dropdown in the same order used by Pet Feeding.
 PET_ORDER.filter(sp => DATA[sp])
@@ -245,12 +226,6 @@ function parseDisplayedDust(raw){
   return {min, max:min+step, exact:false, label:`${fmt(min)}–${fmt(min+step-1)}`};
 }
 
-// maxStrength curve: floor(80 + 20·(targetScale-1)/(maxScale-1)), clamped to [80,100].
-function maxStrOf(ts, maxScale){
-  if(ts<=1) return 80;
-  if(ts>=maxScale) return 100;
-  return Math.floor(80 + 20*(ts-1)/(maxScale-1));
-}
 // A displayed fully-grown STR is floored, so it identifies a scale band rather
 // than one exact scale. `max` is exclusive except for STR 100.
 function scaleRangeFromStr(V, maxScale){
@@ -264,9 +239,9 @@ function scaleFromStr(V, maxScale){
   return r.exact ? r.min : (r.min+r.max)/2;
 }
 
-function idle(d, maxWeight, maxDust){
+function idle(d, maxDust){
   $dust.innerHTML = '—';
-  $maxnote.textContent = `matureWeight ${d.matureWeight} · max scale ${d.maxScale} → max weight ${fmt(maxWeight)} · ceiling ${fmt(maxDust)} dust`;
+  $maxnote.textContent = `max scale ${d.maxScale} · ceiling ${fmt(maxDust)} dust`;
   $break.innerHTML = '';
 }
 
@@ -290,24 +265,21 @@ function calc(){
   const sp = $species.value, d = DATA[sp];
   if(!d) return;
   d.name = petName(sp);
-  const maxWeight = +(d.maxScale*d.matureWeight).toFixed(2);
-  $weight.placeholder = `e.g. ${fmt(maxWeight)}`;
   const mr = RAR[d.rarity], mh = Mh(d.hatch), mm = mutation==='Rainbow'?50:(mutation==='Gold'?25:1);
   const M = 100*mr*mh*mm, maxDust = Math.floor(M*d.maxScale);
   const ctx = {mr,mh,mm,M,maxDust};
 
-  const w = parseFloat($weight.value), st = parseFloat($str.value), maxSt = parseFloat($maxStr.value);
+  const st = parseFloat($str.value), maxSt = parseFloat($maxStr.value);
   const dustInput = parseDisplayedDust($currentDust.value);
-  const haveW = w>0, haveS = st>0, haveMaxS = maxSt>0;
+  const haveS = st>0, haveMaxS = maxSt>0;
   $hint.textContent=''; $hint.className='hint';
 
   // Primary projection: the current dust already includes species, size,
   // rarity and mutations. Scale it by this same pet's Strength progression.
   if(dustInput && haveS && haveMaxS){
-    $projRow.style.display='none'; lastAnchor='';
     if(st>maxSt){
       $hint.textContent = '⚠ current Strength cannot exceed maximum Strength';
-      $hint.className='hint warn'; idle(d,maxWeight,maxDust); return;
+      $hint.className='hint warn'; idle(d,maxDust); return;
     }
     const ratio = maxSt/st;
     let projectedText;
@@ -331,91 +303,24 @@ function calc(){
     return;
   }
 
-  // ── Weight + STR: anchor the pet, enable growth projection ──────────────
-  if(haveW && haveS){
-    const sNow = w/d.matureWeight;
-    if(sNow > d.maxScale+1e-9){
-      $hint.textContent = `⚠ weight ${fmt(w)} exceeds this species' max (${fmt(maxWeight)})`;
-      $hint.className='hint warn'; $projRow.style.display='none'; lastAnchor='';
-      idle(d,maxWeight,maxDust); return;
-    }
-    const k = sNow/st;                                   // targetScale / maxStr  (s = k·STR)
-    let maxStr = 100;                                    // solve the maxStr ↔ targetScale fixed point
-    for(let i=0;i<40;i++){ maxStr = maxStrOf(Math.min(d.maxScale, k*maxStr), d.maxScale); }
-    // A pet's current STR can't exceed its max STR — guard against the rounded
-    // weight inferring a maxStr just below the entered STR (which would clamp the
-    // slider off the anchor and undervalue it).
-    maxStr = Math.max(maxStr, Math.round(st));
-    const targetScale = Math.min(d.maxScale, k*maxStr);
-
-    const anchor = `${sp}|${w}|${st}`;
-    if(anchor !== lastAnchor){                           // re-anchored → reset slider to the entered STR
-      lastAnchor = anchor;
-      $proj.min = Math.max(1, maxStr-30);
-      $proj.max = 100;                                    // allow projecting up to a perfect (STR 100) pet
-      $proj.value = Math.min(maxStr, Math.max(maxStr-30, Math.round(st)));
-    }
-    $projRow.style.display = '';
-    const V = parseFloat($proj.value);
-
-    // Up to this pet's own maxStr it's real growth (s = k·V, anchored to the weight).
-    // Above that, STR is only reachable by a genetically-bigger pet — extrapolate the
-    // scale linearly from this pet's max toward the perfect (maxScale, STR 100) pet.
-    let s, est = false;
-    if(V <= maxStr){
-      s = k*V;
-    } else {
-      s = targetScale + (d.maxScale - targetScale) * (V - maxStr) / (100 - maxStr);
-      est = true;
-    }
-    const wV = +(s*d.matureWeight).toFixed(2);
-
-    $projVal.textContent = `${V} / max ${maxStr}`;
-    $projHint.textContent = `${est?'≈ ':'at '}STR ${V}: weight ≈ ${fmt(wV)}`;
-    render(d, s, ctx,
-      est ? `STR ${V} (est. bigger pet) → scale ${s.toFixed(3)}`
-          : `STR ${V} ⁄ maxStr ${maxStr} × scale ${targetScale.toFixed(3)}`,
-      est, `weight ≈ ${fmt(wV)}`);
-    return;
-  }
-
-  $projRow.style.display='none'; lastAnchor='';
-
-  // ── Weight only: exact current value ────────────────────────────────────
-  if(haveW){
-    const s = w/d.matureWeight;
-    if(s > d.maxScale+1e-9){
-      $hint.textContent = `⚠ weight exceeds this species' max (${fmt(maxWeight)})`;
-      $hint.className='hint warn'; idle(d,maxWeight,maxDust); return;
-    }
-    $hint.textContent = `exact value · add STR to project growth`;
-    render(d, s, ctx, `weight ${fmt(w)} ÷ matureWeight ${d.matureWeight}`, false, '');
-    return;
-  }
-
-  // ── STR only: fully-grown scale/weight band ─────────────────────────────
+  // ── STR only: fully-grown scale band ───────────────────────────────────
   if(haveS){
     if(st<80 || st>100){
-      $hint.textContent = `⚠ STR-only needs a fully-grown pet's STR (80–100), or add its weight`;
-      $hint.className='hint warn'; idle(d,maxWeight,maxDust); return;
+      $hint.textContent = `⚠ STR-only needs a fully-grown pet's STR (80–100)`;
+      $hint.className='hint warn'; idle(d,maxDust); return;
     }
     const range = scaleRangeFromStr(st, d.maxScale);
     const s = scaleFromStr(st, d.maxScale);
-    const wMin = +(range.min*d.matureWeight).toFixed(2);
-    const wMax = +(range.max*d.matureWeight).toFixed(2);
     const dustMin = Math.floor(ctx.M*range.min);
     const dustMax = range.exact ? dustMin : Math.ceil(ctx.M*range.max)-1;
-    const weightText = range.exact ? fmt(wMin) : `${fmt(wMin)} to under ${fmt(wMax)}`;
-    $hint.textContent = range.exact
-      ? `fully-grown exact weight ${weightText}`
-      : `fully-grown range · weight ${weightText}`;
+    $hint.textContent = range.exact ? 'fully-grown exact scale' : 'fully-grown scale range';
     render(d, s, ctx,
       range.exact ? `scale ${s.toFixed(3)} from STR ${st}` : `scale ${range.min.toFixed(3)} to under ${range.max.toFixed(3)} from STR ${st}`,
-      !range.exact, `weight ${weightText}`, {min:dustMin,max:dustMax});
+      !range.exact, '', {min:dustMin,max:dustMax});
     return;
   }
 
-  idle(d,maxWeight,maxDust);
+  idle(d,maxDust);
 }
 
 $mut.addEventListener('click', e=>{
@@ -424,12 +329,10 @@ $mut.addEventListener('click', e=>{
   [...$mut.children].forEach(x=>x.classList.toggle('on', x===b));
   calc();
 });
-$species.addEventListener('change', ()=>{ $weight.value=''; lastAnchor=''; calc(); });
+$species.addEventListener('change', calc);
 $currentDust.addEventListener('input', calc);
-$weight.addEventListener('input', calc);
 $str.addEventListener('input', calc);
 $maxStr.addEventListener('input', calc);
-$proj.addEventListener('input', calc);
 
 // ── Egg batch estimate ──────────────────────────────────────────────────
 // faunaSpawnWeights per egg (game bundle 1118). Weights sum to 100.
@@ -446,6 +349,7 @@ const EGGS = {
   ThunderEgg:   {Bat:65, Platypus:30, ThunderWolf:5},
   AmberEgg:     {Rooster:60, RedFox:33, FireHorse:5, Phoenix:2},
   SpookyEgg:    {Snake:65, Moth:30, Toad:5},
+  FrostlightEgg: {Hedgehog:65, Puffin:30, MuskOx:5},
 };
 const $eggType = document.getElementById('eggType');
 const $eggQty  = document.getElementById('eggQty');
@@ -512,23 +416,17 @@ $eggQty.addEventListener('input', eggCalc);
 function resetInitialState() {
   $species.value = 'Worm';
   $currentDust.value = '';
-  $weight.value = '';
   $str.value = '';
   $maxStr.value = '';
   mutation = 'None';
   [...$mut.children].forEach(b => b.classList.toggle('on', b.dataset.m === 'None'));
-  lastAnchor = '';
-  $proj.value = '';
-  $projVal.textContent = '';
-  $projHint.textContent = '';
-  $projRow.style.display = 'none';
   $eggType.value = 'CommonEgg';
   $eggQty.value = '';
   // Whatever was typed last time comes back, so a return visit picks up where it left off.
   try {
     const saved = JSON.parse(localStorage.getItem(SAVE_KEY)) || {};
     if (DATA[saved.species]) $species.value = saved.species;
-    for (const [el, key] of [[$currentDust,'dust'],[$weight,'weight'],[$str,'str'],[$maxStr,'maxStr'],[$eggQty,'eggQty']]) if (typeof saved[key] === 'string') el.value = saved[key];
+    for (const [el, key] of [[$currentDust,'dust'],[$str,'str'],[$maxStr,'maxStr'],[$eggQty,'eggQty']]) if (typeof saved[key] === 'string') el.value = saved[key];
     if (EGGS[saved.eggType]) $eggType.value = saved.eggType;
     if (['None','Gold','Rainbow'].includes(saved.mutation)) {
       mutation = saved.mutation;
@@ -542,7 +440,7 @@ function resetInitialState() {
 const SAVE_KEY = 'mg-magic-dust';
 function saveInputs() {
   try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify({ species:$species.value, dust:$currentDust.value, weight:$weight.value, str:$str.value, maxStr:$maxStr.value, eggQty:$eggQty.value, eggType:$eggType.value, mutation }));
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ species:$species.value, dust:$currentDust.value, str:$str.value, maxStr:$maxStr.value, eggQty:$eggQty.value, eggType:$eggType.value, mutation }));
   } catch (_) {}
 }
 document.addEventListener('input', saveInputs);
